@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مواعيد الحلقات التجريبية الخاصة بأكاديمية الأقصى</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="blur-bg" aria-hidden="true"></div>
+
+  <main class="container">
+    <header class="topbar">
+      <div class="brand">أكاديمية الأقصى</div>
+      <div class="actions">
+        <button id="btnToggleAdmin" class="btn ghost" type="button">دخول الإدارة</button>
+        <button id="btnExportReport" class="btn gold" type="button">تقرير PDF عربي</button>
+      </div>
+    </header>
+
+    <section id="homeView" class="hero">
+      <h1>مواعيد الحلقات التجريبية الخاصة بأكاديمية الأقصى</h1>
+      <p class="subtitle">اختر القسم لعرض المواعيد مرتّبة تلقائيًا حسب اليوم والوقت</p>
+      <div class="section-grid">
+        <button class="glass section-card" data-section="male" type="button">
+          <strong>الحلقة التجريبية للمعلمين</strong>
+          <span id="maleCount">٠ مواعيد</span>
+        </button>
+        <button class="glass section-card" data-section="female" type="button">
+          <strong>الحلقة التجريبية للمعلمات</strong>
+          <span id="femaleCount">٠ مواعيد</span>
+        </button>
+      </div>
+    </section>
+
+    <section id="workspaceView" class="hidden">
+      <div class="workspace-head">
+        <button id="btnBackHome" class="btn ghost" type="button">رجوع</button>
+        <h2 id="sectionTitle"></h2>
+        <span id="folderStats" class="badge"></span>
+      </div>
+
+      <div class="glass folder-bar">
+        <div id="breadcrumbBar" class="breadcrumbs"></div>
+        <div class="folder-create">
+          <input id="folderNameInput" type="text" placeholder="اسم الفولدر الجديد" />
+          <button id="btnAddFolder" class="btn primary" type="button">إضافة فولدر</button>
+        </div>
+      </div>
+
+      <div id="foldersList" class="folders-grid"></div>
+
+      <form id="sessionForm" class="glass form-card">
+        <h3>إضافة مواعيد (السبت ← الجمعة)</h3>
+        <div class="grid-2">
+          <label>
+            اسم المعلم
+            <input id="teacherName" type="text" required />
+          </label>
+          <label>
+            اسم الطالب
+            <input id="studentName" type="text" required />
+          </label>
+          <div class="phone-box">
+            <label>رقم المعلم</label>
+            <div class="phone-row">
+              <select id="teacherCode" class="code-select"></select>
+              <input id="teacherPhone" type="tel" dir="ltr" placeholder="01207893418" />
+              <a id="teacherWaBtn" class="wa-btn hidden" target="_blank" rel="noopener noreferrer">واتساب</a>
+            </div>
+            <small id="teacherPhoneError" class="error-text hidden">الرقم ده مش صحيح، راجع كود الدولة والأرقام</small>
+          </div>
+          <div class="phone-box">
+            <label>رقم الطالب</label>
+            <div class="phone-row">
+              <select id="studentCode" class="code-select"></select>
+              <input id="studentPhone" type="tel" dir="ltr" placeholder="01000000000" />
+              <a id="studentWaBtn" class="wa-btn hidden" target="_blank" rel="noopener noreferrer">واتساب</a>
+            </div>
+            <small id="studentPhoneError" class="error-text hidden">الرقم ده مش صحيح، راجع كود الدولة والأرقام</small>
+          </div>
+        </div>
+
+        <div id="daysRows" class="days-list"></div>
+
+        <div class="form-footer">
+          <button class="btn primary" type="submit">حفظ المواعيد المحددة</button>
+          <span class="hint">التقرير اليومي التلقائي مضبوط على الساعة ١٢:٠٠ إلى 01207893418</span>
+        </div>
+      </form>
+
+      <section class="glass sessions-box">
+        <div class="sessions-head">
+          <h3>المواعيد المرتّبة تلقائيًا</h3>
+          <span id="todayBadge" class="gold-text"></span>
+        </div>
+        <div id="sessionsList" class="sessions-list"></div>
+      </section>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
